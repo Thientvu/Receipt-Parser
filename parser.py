@@ -14,7 +14,7 @@ def calculating_receipt(response):
     for i in range(len(response['line_items'])):
         item = {
             'description': response['line_items'][i]['description'],
-            'quantity': int(response['line_items'][i]['quantity']),
+            'quantity': float(response['line_items'][i]['quantity']),
             'total': float(response['line_items'][i]['total'])
         }
         receipt_dict['items'].append(item)
