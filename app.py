@@ -54,7 +54,7 @@ def calculate_per_person(receipt_dict, person_number, container1, container):
     for item in selected_items:
         for receipt_item in receipt_dict['items']:
             if receipt_item['description'] == item:
-                total_cost += receipt_item['total'] / receipt_item['quantity']
+                total_cost += receipt_item['total'] / max(1, receipt_item['quantity'])
                 break
 
     container.write(f"Total cost for selected items before fee(s): {total_cost}")
